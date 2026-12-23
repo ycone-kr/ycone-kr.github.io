@@ -1,0 +1,17 @@
+User-agent: *
+Disallow: /_forgot/id
+Disallow: /_register
+Disallow: /_login
+Disallow: /_cart
+Disallow: /member/login
+Disallow: /member/join
+Disallow: /terms
+Disallow: /notice
+Disallow: /support
+Disallow: /lang
+Disallow: /contact
+Disallow: /privacy
+Disallow: /abuse
+
+Sitemap: https://ycone.kr/sitemap.xml
+Sitemap: https://ycone.kr/user-sitemap

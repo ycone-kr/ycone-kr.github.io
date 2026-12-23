@@ -1,0 +1,144 @@
+/* ==========================================================================
+   ycone.kr static clone — small additions on top of the original styles
+   (menu interaction fallback, mobile drawer overlay, gallery lightbox)
+   ========================================================================== */
+
+/* desktop dropdown: open on hover (original behaviour) and on .open (click/touch) */
+header .navbar-nav > li.dropdown.open > .dropdown-menu,
+header .navbar-nav > li.menu-has-children.open > .dropdown-menu { display: block; }
+
+/* mobile drawer submenu (toggled by site.js) */
+#mobile-nav #tpl-menu > li.open > ul.dropdown-menu { display: block; }
+
+/* mobile drawer backdrop (CreatorLink runtime used to inject this) */
+#mobile-body-overly { display: none; }
+.dsgn-body.mobile-nav-active #mobile-body-overly {
+  display: block;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 997;
+}
+#mobile-body-overly #mobile-nav-toggle { float: right; margin: 10px 12px 0 0; cursor: pointer; }
+#mobile-body-overly #mobile-nav-toggle img { width: 20px; height: auto; display: block; }
+
+/* clickable pseudo-links created by site.js (custom buttons, post prev/next) */
+[data-href] { cursor: pointer; }
+
+/* same-page anchors offset under the fixed header */
+html { scroll-padding-top: 90px; }
+
+/* ---------- hero carousel fade transition (bootstrap slide classes reused) ---------- */
+.carousel.slide .carousel-inner > .item {
+  -webkit-transition: opacity 0.6s ease-in-out;
+  -o-transition: opacity 0.6s ease-in-out;
+  transition: opacity 0.6s ease-in-out;
+}
+
+/* ---------- gallery / video lightbox (replacement for CreatorLink blueimp gallery) ---------- */
+#cl-lightbox {
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: 2000;
+  display: none;
+  background: rgba(0, 0, 0, 0.92);
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+#cl-lightbox.is-open { display: -webkit-box; display: -webkit-flex; display: flex; }
+#cl-lightbox .cl-lb-stage {
+  position: relative;
+  max-width: 92vw;
+  max-height: 88vh;
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#cl-lightbox .cl-lb-stage img {
+  max-width: 92vw;
+  max-height: 88vh;
+  width: auto;
+  height: auto;
+  display: block;
+  background: #111;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+#cl-lightbox .cl-lb-stage iframe {
+  width: min(88vw, 1120px);
+  height: min(56.25vw, 630px);
+  max-height: 84vh;
+  border: 0;
+  background: #000;
+}
+#cl-lightbox .cl-lb-btn {
+  position: absolute;
+  z-index: 2;
+  border: 0;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+#cl-lightbox .cl-lb-btn:hover { background: rgba(255, 255, 255, 0.28); }
+#cl-lightbox .cl-lb-close {
+  top: 18px;
+  right: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 30px;
+}
+#cl-lightbox .cl-lb-prev,
+#cl-lightbox .cl-lb-next {
+  top: 50%;
+  -webkit-transform: translateY(-50%);
+  transform: translateY(-50%);
+  width: 48px;
+  height: 72px;
+  border-radius: 6px;
+  font-size: 42px;
+}
+#cl-lightbox .cl-lb-prev { left: 16px; }
+#cl-lightbox .cl-lb-next { right: 16px; }
+#cl-lightbox .cl-lb-counter {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  -webkit-transform: translateX(-50%);
+  transform: translateX(-50%);
+  color: #ddd;
+  font-size: 13px;
+  font-family: 'Noto Sans KR', sans-serif;
+  letter-spacing: 0.04em;
+}
+#cl-lightbox .cl-lb-btn[hidden] { display: none; }
+
+/* support(qna) secret post notice */
+.cl-secret-note {
+  position: fixed;
+  left: 50%;
+  bottom: 40px;
+  -webkit-transform: translateX(-50%);
+  transform: translateX(-50%);
+  z-index: 2100;
+  background: rgba(25, 25, 25, 0.92);
+  color: #fff;
+  padding: 14px 22px;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  display: none;
+}
+.cl-secret-note.is-open { display: block; }
+
+@media (max-width: 767px) {
+  #cl-lightbox .cl-lb-prev,
+  #cl-lightbox .cl-lb-next { width: 42px; height: 60px; font-size: 34px; }
+  #cl-lightbox .cl-lb-close { top: 10px; right: 10px; }
+}
